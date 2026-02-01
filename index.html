@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+  <title>Simulasi Keamanan Siber</title>
+
+  <!-- PWA -->
+  <link rel="manifest" href="manifest.json">
+
+  <style>
+    body {
+      margin: 0;
+      background: black;
+      font-family: Arial, sans-serif;
+      color: red;
+      overflow: hidden;
+    }
+
+    /* Video background */
+    video {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100vw;
+      height: 100vh;
+      object-fit: cover;
+      z-index: -1;
+      opacity: 0.35;
+    }
+
+    .screen {
+      height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      padding: 20px;
+    }
+
+    h1 {
+      font-size: 2.2em;
+      animation: glitch 1s infinite;
+    }
+
+    p {
+      color: white;
+      max-width: 500px;
+      margin-top: 15px;
+      font-size: 1em;
+    }
+
+    button {
+      margin-top: 25px;
+      padding: 14px 24px;
+      font-size: 16px;
+      background: red;
+      color: black;
+      border: none;
+      border-radius: 6px;
+    }
+
+    @keyframes glitch {
+      0% { text-shadow: 2px 2px red; }
+      50% { text-shadow: -2px -2px red; }
+      100% { text-shadow: 2px 2px red; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- VIDEO AUTOPLAY -->
+<video id="vid" autoplay muted playsinline loop>
+  <source src="video.mp4" type="video/mp4">
+</video>
+
+<div class="screen">
+  <h1>⚠️ AKUN ANDA TELAH DIRETAS</h1>
+
+  <p>
+    Ini adalah <b>SIMULASI EDUKASI KEAMANAN SIBER</b>.<br><br>
+    Jika ini serangan sungguhan, data pribadi Anda bisa dicuri melalui link berbahaya.
+  </p>
+
+  <button onclick="startSim()">Mulai Simulasi (Fullscreen)</button>
+
+  <p style="font-size:12px; margin-top:10px;">
+    Tekan ESC atau geser untuk keluar
+  </p>
+</div>
+
+<script>
+function startSim() {
+  const el = document.documentElement;
+  const v = document.getElementById("vid");
+
+  if (v) v.play();
+
+  if (el.requestFullscreen) {
+    el.requestFullscreen();
+  } else if (el.webkitRequestFullscreen) {
+    el.webkitRequestFullscreen(); // Safari iOS
+  }
+}
+</script>
+
+</body>
+</html>

@@ -1,0 +1,8 @@
+{
+  "name": "Simulasi Keamanan Siber",
+  "short_name": "CyberSim",
+  "start_url": "./",
+  "display": "fullscreen",
+  "background_color": "#000000",
+  "theme_color": "#ff0000"
+}
